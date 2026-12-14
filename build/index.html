@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="moonlit page-build">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +31,8 @@ footer{padding:16px 20px 30px;border-top:1px solid var(--line);font-size:12px;co
 </style>
 <script>window.mochiCount=function(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"event/"+p,title:t||p,event:true});}catch(e){}};</script>
 <script data-goatcounter="https://buildamochi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../web/fonts.css">
+<link rel="stylesheet" href="../web/theme.css?v=1">
 </head>
 <body>
 <header><h1>🎨 Build your own Mochi</h1><span class="sp"></span><a href="../web/">← back to Mochi</a></header>
@@ -70,7 +72,7 @@ footer{padding:16px 20px 30px;border-top:1px solid var(--line);font-size:12px;co
     </div>
     <p class="fine">Share link (opens Mochi with your design; the friend gets a freshly hatched pet):</p>
     <input id="share" readonly><div class="row"><button id="copy">Copy link</button></div>
-    <div id="msg"></div>
+    <div id="msg" role="status" aria-live="polite"></div>
     <p class="fine">Saving here makes your design the default on this site in this browser. The design changes looks and temperament only; your pet's learned life stays separate (use Export life in Mochi's ⋯ menu for that). Want your own site? Grab the <a style="color:var(--acc)" href="https://github.com/CadenceGinger/mochi-template" target="_blank" rel="noopener">template</a> and drop the exported JSON in as <code>mochi.config.json</code>.</p>
   </div>
 </div>
