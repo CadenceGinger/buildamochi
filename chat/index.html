@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en" class="moonlit page-chat"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Mochi chat · buildamochi.com</title><link rel="icon" href="data:,">
 <script data-goatcounter="https://buildamochi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="../web/style.css?v=6">
@@ -19,15 +19,18 @@ form{display:flex;gap:8px}input,textarea{background:var(--card);color:var(--ink)
 #note{min-height:20px;font-size:13px;margin-top:6px}#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--soft)}
 a{color:var(--neon)}#modbox{display:none;border:1px dashed var(--gold);padding:8px;border-radius:8px;margin-top:10px;font-size:13px}
 </style>
+<link rel="stylesheet" href="../web/fonts.css">
+<link rel="stylesheet" href="../web/theme.css?v=1">
+
 <div class="wrap">
 <h1>💬 Mochi chat</h1>
 <p class="sub">Talk with other Mochi owners and ask questions. <a href="../web/">← Back to Mochi</a></p>
 <div class="rules"><b>Messages are public.</b> Anyone on this page can read them, so never share personal info, wallets, seed phrases or passwords. No links, no ads, no scams, be kind.
 Nobody here will ever DM you about airdrops or "support". Chat is live only: there's no account, no server and no saved history, messages travel directly between browsers. You can hide anyone; reports go to the moderator's screen if they're online.</div>
-<div id="bar"><span>Name: <input id="name" maxlength="16" size="14" placeholder="your name"></span><span id="peers">connecting…</span><span id="muted"></span></div>
+<div id="bar"><span>Name: <input id="name" maxlength="16" size="14" placeholder="your name" aria-label="Your name"></span><span id="peers">connecting…</span><span id="muted"></span></div>
 <div id="log" aria-live="polite"></div>
-<form id="f"><textarea id="text" maxlength="500" placeholder="Say hi… (Enter to send)"></textarea><button class="go">Send</button></form>
-<div id="note"></div>
+<form id="f"><textarea id="text" aria-label="Message" maxlength="500" placeholder="Say hi… (Enter to send)"></textarea><button class="go">Send</button></form>
+<div id="note" role="status" aria-live="polite"></div>
 <div id="modbox">Moderator mode: paste moderator key (stays in this browser only) <input id="modkey" size="30" type="password"> <button id="modsave">Save</button> <span id="modstate"></span></div>
 </div>
 <script type="module" src="chat.js?v=1"></script>
