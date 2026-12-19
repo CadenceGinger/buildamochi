@@ -124,6 +124,117 @@
    "neurons": 1710,
    "synapses": 622080,
    "raised": {}
+  },
+  {
+   "id": "mochi-talk-0.110.1",
+   "name": "Talking Mochi (Cadence 0.110.1, experimental)",
+   "cadence": "0.110.1",
+   "created": "2026-12-19",
+   "neurons": 3440,
+   "synapses": 798464,
+   "raised": {
+    "seed": 7,
+    "rounds": 2,
+    "lessons": [
+     {
+      "word": "cookie",
+      "from": "babble",
+      "label": "cookie",
+      "score": 1.0000000000000002
+     },
+     {
+      "word": "fish",
+      "from": "said",
+      "label": "fish",
+      "score": 1.0
+     },
+     {
+      "word": "lemon",
+      "from": "said",
+      "label": "lemon",
+      "score": 1.0
+     },
+     {
+      "word": "ball",
+      "from": "said",
+      "label": "ball",
+      "score": 0.9999999999999999
+     },
+     {
+      "word": "bed",
+      "from": "heard",
+      "label": "bed",
+      "score": 1.0000000000000004
+     },
+     {
+      "word": "bowl",
+      "from": "heard",
+      "label": "ball",
+      "score": 0.9506058088500711
+     },
+     {
+      "word": "hello",
+      "from": "said",
+      "label": "lemon",
+      "score": 0.97694249461106
+     },
+     {
+      "word": "good",
+      "from": "said",
+      "label": "fish",
+      "score": 0.9526533190217238
+     },
+     {
+      "word": "sit",
+      "from": "said",
+      "label": "sit",
+      "score": 1.0000000000000002
+     }
+    ],
+    "clips": [
+     "ball",
+     "bed",
+     "bowl",
+     "cookie",
+     "fish",
+     "good",
+     "hello",
+     "lemon",
+     "sit",
+     "what is this"
+    ],
+    "report": {
+     "neurons": 3440,
+     "synapses": 798464,
+     "regions": {
+      "sensory": 2143,
+      "code": 256,
+      "association": 128,
+      "prefrontal": 128,
+      "motor": 17,
+      "history": 256,
+      "recall": 256,
+      "next": 256
+     },
+     "records": 9,
+     "clips": 10,
+     "cadence": "0.110.1",
+     "genes": {
+      "bound": 512,
+      "learned_code": 256,
+      "voice": "ear",
+      "question": "asked",
+      "recall": true,
+      "arousal": true,
+      "modules": [
+       128
+      ]
+     }
+    },
+    "right": 6,
+    "of": 9
+   },
+   "mode": "talk"
   }
  ]
 }

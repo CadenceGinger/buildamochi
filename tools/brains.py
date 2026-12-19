@@ -38,7 +38,10 @@ def write_index(default: str | None) -> dict:
     packs = []
     for manifest_path in sorted(BRAINS.glob("*/manifest.json")):
         manifest = json.loads(manifest_path.read_text())
-        packs.append({key: manifest[key] for key in ("id", "name", "cadence", "created", "neurons", "synapses", "raised")})
+        entry = {key: manifest[key] for key in ("id", "name", "cadence", "created", "neurons", "synapses", "raised")}
+        if manifest.get("mode"):
+            entry["mode"] = manifest["mode"]
+        packs.append(entry)
     known = [pack["id"] for pack in packs]
     if default not in known:
         default = next((p for p in reversed(known) if not p.startswith("dev-")), known[-1] if known else None)

@@ -1,5 +1,12 @@
 # Status
 
+## Talking Mochi prototype (2026-12-19)
+
+An opt-in pack `mochi-talk-0.110.1` sits beside the classic packs. The default remains
+`mochi-0.103.0-a`. Existing 0.103.0 saves are unchanged. See [TALKING.md](TALKING.md).
+School answered 6 of 9 starter prompts. A headless visit taught `banana` in one paid telling,
+recalled it, and kept it across reload, with the 0.110.1 kernel loaded from the pack.
+
 ## Current version (2026-11-24)
 
 The site now runs on `cadence-net` 0.103.0. The default brain pack is `mochi-0.103.0-a`; `mochi-0.103.0-recall` is

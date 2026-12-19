@@ -1,0 +1,52 @@
+[
+ {
+  "label": "what is this",
+  "file": "clips/what_is_this.wav",
+  "question": true
+ },
+ {
+  "label": "hello",
+  "file": "clips/hello.wav",
+  "question": false
+ },
+ {
+  "label": "cookie",
+  "file": "clips/cookie.wav",
+  "question": false
+ },
+ {
+  "label": "fish",
+  "file": "clips/fish.wav",
+  "question": false
+ },
+ {
+  "label": "lemon",
+  "file": "clips/lemon.wav",
+  "question": false
+ },
+ {
+  "label": "ball",
+  "file": "clips/ball.wav",
+  "question": false
+ },
+ {
+  "label": "bed",
+  "file": "clips/bed.wav",
+  "question": false
+ },
+ {
+  "label": "bowl",
+  "file": "clips/bowl.wav",
+  "question": false
+ },
+ {
+  "label": "good",
+  "file": "clips/good.wav",
+  "question": false
+ },
+ {
+  "label": "sit",
+  "file": "clips/sit.wav",
+  "question": false
+ }
+]

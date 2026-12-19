@@ -14,12 +14,13 @@ let wasmInfo = null;
 
 const status = stage => self.postMessage({ status: stage });
 
-async function fetchKernel() {
+async function fetchKernel(packUrl, packKernel) {
   const candidates = [
+    packUrl && packKernel ? new URL(packKernel, packUrl).href : null,
     new URL("cadence_kernel.wasm", self.location).href,
     new URL("/web/cadence_kernel.wasm", self.location).href,
     new URL("/cadence_kernel.wasm", self.location).href,
-  ];
+  ].filter(Boolean);
   const tried = [];
   for (const url of candidates) {
     if (tried.includes(url)) continue;
@@ -32,12 +33,12 @@ async function fetchKernel() {
   throw new Error("could not fetch the kernel file");
 }
 
-async function loadWasm(want) {
+async function loadWasm(want, packUrl, packKernel) {
   const info = { wanted: !!want, loaded: false, bytes: 0, path: null, error: null };
   if (!want) return info;
   status("loading the speed-up");
   try {
-    const { url, response } = await fetchKernel();
+    const { url, response } = await fetchKernel(packUrl, packKernel);
     info.path = url;
     const bytes = new Uint8Array(await response.arrayBuffer());
     info.bytes = bytes.byteLength;
@@ -65,13 +66,14 @@ async function start(packUrl, wantWasm) {
   // The optional kernel first appears in Cadence 0.103.0. Older wheels have no cadence._wasm.
   const parts = String(manifest.cadence || "").split(".").map(n => parseInt(n, 10) || 0);
   const canKernel = (parts[0] || 0) > 0 || (parts[1] || 0) >= 103;
-  wasmInfo = await loadWasm(wantWasm && canKernel);
+  wasmInfo = await loadWasm(wantWasm && canKernel, packUrl, manifest.kernel || null);
   status("loading the brain's own code");
-  pyodide.FS.mkdirTree("/home/pyodide/mochi");
+  const pkg = manifest.package || "mochi";
+  pyodide.FS.mkdirTree("/home/pyodide/" + pkg);
   for (const name of manifest.sources) {
     const response = await fetch(new URL("py/" + name, packUrl));
     if (!response.ok) throw new Error(`the pack lacks py/${name}`);
-    pyodide.FS.writeFile("/home/pyodide/mochi/" + name, await response.text());
+    pyodide.FS.writeFile("/home/pyodide/" + pkg + "/" + name, await response.text());
   }
   // Import Host first so a kernel probe failure cannot block boot. Skip the
   // cadence._wasm import entirely on older packs; catch any Exception on 0.103.0+.
@@ -87,7 +89,7 @@ import sys, warnings, json
 warnings.simplefilter("ignore")
 if "/home/pyodide" not in sys.path:
     sys.path.insert(0, "/home/pyodide")
-from mochi.host import Host
+from ${pkg}.host import Host
 _host = Host()
 _loaded = False
 ${probe}json.dumps(_loaded)

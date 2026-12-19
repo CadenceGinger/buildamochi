@@ -1,0 +1,315 @@
+{
+ "schema": "mochi-brain-pack/1",
+ "id": "mochi-talk-0.110.1",
+ "name": "Talking Mochi (Cadence 0.110.1, experimental)",
+ "created": "2026-12-19",
+ "protocol": 1,
+ "mode": "talk",
+ "package": "talking",
+ "cadence": "0.110.1",
+ "wheel": "cadence_net-0.110.1-py3-none-any.whl",
+ "wheel_sha256": "347aef230229331f983501643e4d58832d351a643cde32f63ff9b338d5c15269",
+ "kernel": "cadence_kernel.wasm",
+ "kernel_sha256": "391527b2eecd08d82463f67efa06deb8655fe926d994155381f7ae80d7976121",
+ "pyodide": "314.0.7",
+ "sources": [
+  "__init__.py",
+  "senses.py",
+  "voice.py",
+  "brain.py",
+  "school.py",
+  "host.py"
+ ],
+ "sources_sha256": {
+  "__init__.py": "26cd233b5edc480d20ced111757e1e140be541c198bfe84cf72603e8de79060a",
+  "senses.py": "947696d2083b8351a778d7c9e25f10c6ef02440493327b3067680f1f0a31e796",
+  "voice.py": "7c1c7f89ead5e25fd0d82033bb40ed852f6a123cb9d943d522310f90e6008969",
+  "brain.py": "bc5e4837def9835156be0ecbfd56ec771e67e3d65fb05447c632544d25c4b963",
+  "school.py": "d3135e36414ef6a97b9ddc7871a8144b046adf9453e3cf699332ec564b1c7a2e",
+  "host.py": "846644429f958e4fc3fdb17f2171a29d7997c3c11b38126aa3cedff9ed478b64"
+ },
+ "life": "talk.life",
+ "life_sha256": "d5ea88c4be3331e06fbaf1891ce03d9d384aa623ce1ac9eb1f6e9b2d092c893f",
+ "atlas": "atlas.json",
+ "clips": "clips.json",
+ "spec": {
+  "schema": "mochi-spec/1",
+  "actions": [
+   "rest",
+   "north",
+   "northeast",
+   "east",
+   "southeast",
+   "south",
+   "southwest",
+   "west",
+   "northwest",
+   "eat",
+   "sleep",
+   "pounce",
+   "call",
+   "sit",
+   "spin",
+   "jump",
+   "paw"
+  ],
+  "senses": [
+   {
+    "name": "vision.hue",
+    "size": 96,
+    "area": "sight"
+   },
+   {
+    "name": "vision.motion",
+    "size": 8,
+    "area": "sight"
+   },
+   {
+    "name": "vision.hand",
+    "size": 17,
+    "area": "sight"
+   },
+   {
+    "name": "smell",
+    "size": 11,
+    "area": "smell"
+   },
+   {
+    "name": "mouth",
+    "size": 4,
+    "area": "smell"
+   },
+   {
+    "name": "hearing",
+    "size": 32,
+    "area": "hearing"
+   },
+   {
+    "name": "touch",
+    "size": 10,
+    "area": "touch"
+   },
+   {
+    "name": "proprio",
+    "size": 4,
+    "area": "touch"
+   },
+   {
+    "name": "needs",
+    "size": 15,
+    "area": "insula"
+   },
+   {
+    "name": "light",
+    "size": 2,
+    "area": "insula"
+   },
+   {
+    "name": "place",
+    "size": 24,
+    "area": "place"
+   }
+  ],
+  "inputs": 223,
+  "sounds": {
+   "word1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "word2": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "word3": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "word4": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "whistle": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "clap": [
+    30,
+    31,
+    0,
+    6,
+    12,
+    18
+   ],
+   "squeak": [
+    30,
+    24,
+    1,
+    7,
+    13,
+    19
+   ],
+   "meow": [
+    31,
+    25,
+    2,
+    8,
+    14,
+    20
+   ],
+   "rattle": [
+    26,
+    27,
+    3,
+    9,
+    15,
+    21
+   ]
+  }
+ },
+ "genes": {
+  "bound": 512,
+  "learned_code": 256,
+  "voice": "ear",
+  "question": "asked",
+  "recall": true,
+  "arousal": true,
+  "modules": [
+   128
+  ]
+ },
+ "neurons": 3440,
+ "synapses": 798464,
+ "regions": {
+  "sensory": 2143,
+  "code": 256,
+  "association": 128,
+  "prefrontal": 128,
+  "motor": 17,
+  "history": 256,
+  "recall": 256,
+  "next": 256
+ },
+ "raised": {
+  "seed": 7,
+  "rounds": 2,
+  "lessons": [
+   {
+    "word": "cookie",
+    "from": "babble",
+    "label": "cookie",
+    "score": 1.0000000000000002
+   },
+   {
+    "word": "fish",
+    "from": "said",
+    "label": "fish",
+    "score": 1.0
+   },
+   {
+    "word": "lemon",
+    "from": "said",
+    "label": "lemon",
+    "score": 1.0
+   },
+   {
+    "word": "ball",
+    "from": "said",
+    "label": "ball",
+    "score": 0.9999999999999999
+   },
+   {
+    "word": "bed",
+    "from": "heard",
+    "label": "bed",
+    "score": 1.0000000000000004
+   },
+   {
+    "word": "bowl",
+    "from": "heard",
+    "label": "ball",
+    "score": 0.9506058088500711
+   },
+   {
+    "word": "hello",
+    "from": "said",
+    "label": "lemon",
+    "score": 0.97694249461106
+   },
+   {
+    "word": "good",
+    "from": "said",
+    "label": "fish",
+    "score": 0.9526533190217238
+   },
+   {
+    "word": "sit",
+    "from": "said",
+    "label": "sit",
+    "score": 1.0000000000000002
+   }
+  ],
+  "clips": [
+   "ball",
+   "bed",
+   "bowl",
+   "cookie",
+   "fish",
+   "good",
+   "hello",
+   "lemon",
+   "sit",
+   "what is this"
+  ],
+  "report": {
+   "neurons": 3440,
+   "synapses": 798464,
+   "regions": {
+    "sensory": 2143,
+    "code": 256,
+    "association": 128,
+    "prefrontal": 128,
+    "motor": 17,
+    "history": 256,
+    "recall": 256,
+    "next": 256
+   },
+   "records": 9,
+   "clips": 10,
+   "cadence": "0.110.1",
+   "genes": {
+    "bound": 512,
+    "learned_code": 256,
+    "voice": "ear",
+    "question": "asked",
+    "recall": true,
+    "arousal": true,
+    "modules": [
+     128
+    ]
+   }
+  },
+  "right": 6,
+  "of": 9
+ },
+ "notes": "Opt-in Talking Mochi on Cadence 0.110.1 bound records. Classic packs and saves are unchanged. Kernel ABI 3 hash 391527b2."
+}
