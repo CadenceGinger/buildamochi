@@ -36,6 +36,17 @@ export const savePlazaBackup = life => run("readwrite", store => store.put(life,
 export const loadPlazaBackup = () => run("readonly", store => store.get("plaza-backup"));
 export const forgetLife = () => run("readwrite", store => { store.delete("backup"); return store.delete("home"); });
 
+// Talking Mochi lives in its own slots so a classic save is never overwritten.
+export function saveTalkLife(life) {
+  return run("readwrite", store => {
+    const previous = store.get("talk-home");
+    previous.onsuccess = () => { if (previous.result) store.put(previous.result, "talk-backup"); store.put(life, "talk-home"); };
+    return previous;
+  });
+}
+export const loadTalkLife = () => run("readonly", store => store.get("talk-home"));
+export const forgetTalkLife = () => run("readwrite", store => { store.delete("talk-backup"); return store.delete("talk-home"); });
+
 // A life as one downloadable file: a JSON header line, then the brain's bytes.
 export function lifeToBlob(life) {
   const { brain, ...rest } = life;

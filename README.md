@@ -45,6 +45,10 @@ seconds.
 
 The pet saves itself in your browser and wakes up where you left it.
 
+**Talking Mochi (opt-in prototype).** A separate Cadence 0.110.1 pack can hear any phrase,
+learn a new word from one paid telling, and speak it back. Open **Talking** on the classic
+page or `/web/talk.html`. Classic saves stay on the 0.103.0 packs. See [TALKING.md](TALKING.md).
+
 ## Make it yours
 
 [docs/BUILD_YOUR_OWN.md](docs/BUILD_YOUR_OWN.md) walks through four levels:

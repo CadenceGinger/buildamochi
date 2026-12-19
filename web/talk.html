@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" class="moonlit page-game">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking Mochi · Build A Mochi</title>
+<meta name="theme-color" content="#070a16">
+<meta name="description" content="Talking Mochi: an opt-in Cadence 0.110.1 brain that hears a phrase once, remembers it after a reward, and speaks it back.">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="talk.css?v=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="theme.css?v=1">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><input id="name" value="Mochi" maxlength="14" spellcheck="false" aria-label="Name"></div>
+    <div class="status"><span id="clock">day 1 · 06:00</span><span id="mood">waking up</span><span class="chip" id="modeChip">Talking Mochi</span></div>
+    <div class="spacer"></div>
+    <nav class="bar" aria-label="Game">
+      <a class="btn" href="./" title="Back to classic Mochi">Classic Mochi</a>
+      <button id="sound" title="Sound">🔈</button>
+      <span id="saved" class="fine">not saved yet</span>
+      <button id="save">Save</button>
+      <button id="newTalk">Hatch a new Talking Mochi</button>
+    </nav>
+  </header>
+
+  <main id="layout">
+    <div id="play">
+      <section id="stage">
+        <canvas id="room" width="960" height="600"></canvas>
+        <div id="boot"><div class="card"><div class="egg">🥚</div><div id="bootText">waking Talking Mochi</div><div class="bar"><i id="bootBar"></i></div><div class="fine">This opt-in brain runs Cadence 0.110.1 in your browser. Classic Mochi saves stay where they are.</div></div></div>
+        <div id="toast"></div>
+        <div id="heardChip" hidden aria-live="polite"></div>
+      </section>
+      <section id="controls">
+        <div class="row">
+          <span class="label">Hand</span>
+          <button class="tool on" data-tool="pet">✋ Pet</button>
+          <button class="tool" data-tool="cookie">🍪 Cookie</button>
+          <button class="tool" data-tool="fish">🐟 Fish</button>
+          <button class="tool" data-tool="lemon">🍋 Lemon</button>
+          <button id="addBall">🎾 Ball</button>
+        </div>
+        <div class="row">
+          <span class="label">Talk</span>
+          <button id="listenBtn" title="Opt-in microphone">🎤 Listen</button>
+          <span id="listenStatus" class="hint">mic off</span>
+          <input id="phrase" maxlength="32" placeholder="or type any word" aria-label="Type a word or phrase">
+          <button id="sayPhrase">Say it</button>
+          <button id="askWhat">What is this?</button>
+        </div>
+        <div class="row">
+          <span class="label">Coach</span>
+          <button id="good" class="good">👍 Good!</button>
+          <button id="no" class="bad">👎 No!</button>
+          <span id="coach" class="hint">Hold a treat or toy, say its name, then press Good. Mochi remembers from one telling.</span>
+        </div>
+        <div id="talkReadout">
+          <div><b>Heard</b> <span id="heardOut">nothing yet</span></div>
+          <div><b>Mochi said</b> <span id="saidOut">—</span></div>
+          <div><b>Reward</b> <span id="rewardOut">waiting</span></div>
+          <div class="fine" id="kernelOut">kernel: starting</div>
+        </div>
+      </section>
+    </div>
+    <aside id="side">
+      <section class="panel">
+        <h3>Talking Mochi</h3>
+        <p>This is a separate opt-in pack. It does not change classic Mochi or its saves. Teach any word in the room, pay it with Good or a treat, and Mochi says it back in a pitched voice. Your recordings stay in this browser.</p>
+        <p class="fine" id="about"></p>
+        <p><a href="./">Return to classic Mochi</a></p>
+      </section>
+      <section class="panel">
+        <h3>Words Mochi keeps</h3>
+        <div id="clipBook" class="fine">none yet</div>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="js/talk.js?v=1"></script>
+</body>
+</html>

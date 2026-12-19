@@ -140,6 +140,11 @@ async function boot() {
     const known = id => index.packs.some(pack => pack.id === id);
     if (saved && !known(saved.pack)) { toast(`The brain pack ${saved.pack} of the saved life is not installed here.`); saved = null; }
     const packId = saved ? saved.pack : (wanted && known(wanted) ? wanted : index.default);
+    const chosen = index.packs.find(pack => pack.id === packId);
+    if (chosen && chosen.mode === "talk") {
+      location.replace(new URL("talk.html" + location.search, location.href).href);
+      return;
+    }
     brain = new BrainLink(stage => bootStatus(stage, STAGES[stage] ?? 0.6));
     const wantWasm = new URLSearchParams(location.search).get("wasm") !== "0";
     const manifest = await brain.start(packId, index.packs.find(pack => pack.id === packId).url, { wasm: wantWasm });
@@ -180,7 +185,7 @@ async function boot() {
       `${report.report.neurons.toLocaleString()} neurons and ${report.report.synapses.toLocaleString()} synapses ` +
       "settle together for every decision. It learns while it lives: from what its actions bring and from what you show it, and it keeps what it learned.";
     const picker = $("packs");
-    picker.replaceChildren(...index.packs.map(pack => {
+    picker.replaceChildren(...index.packs.filter(pack => pack.mode !== "talk").map(pack => {
       const option = document.createElement("option");
       option.value = pack.id; option.textContent = `${pack.name} · Cadence ${pack.cadence} · ${pack.neurons.toLocaleString()} neurons`;
       option.selected = pack.id === index.default;
